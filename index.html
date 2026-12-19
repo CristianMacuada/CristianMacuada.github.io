@@ -3,190 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cristian Macuada | Configuration Specialist &amp; Web Developer</title>
-<meta name="description" content="Configuration Specialist and web developer with a branding and design background. Bilingual English/Spanish.">
+<title>Cristian Macuada | Web development, branding and illustration</title>
+<meta name="description" content="Cristian Macuada builds websites, brand identities and illustration, and configures enterprise software and integrations. Bilingual English and Spanish.">
+<meta property="og:title" content="Cristian Macuada | Web development, branding and illustration">
+<meta property="og:description" content="Websites, brand identities and illustration from one person. See the full Anomaly Design brand identity.">
+<meta property="og:image" content="images/anomaly-brand-guideline-cover.webp">
+<meta name="theme-color" content="#1e1c22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e1c22'/%3E%3Ccircle cx='30' cy='36' r='19' fill='none' stroke='%23d1d2d4' stroke-width='4'/%3E%3Cpath d='M42 8a12 12 0 1 0 14 16' fill='none' stroke='%23ec1d59' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:"Montserrat";src:url("fonts/montserrat-var.woff2") format("woff2");font-weight:200 500;font-style:normal;font-display:swap}
+@font-face{font-family:"Crimson Text";src:url("fonts/crimson-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Crimson Text";src:url("fonts/crimson-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Crimson Text";src:url("fonts/crimson-semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
 :root{
-  --ink:#26222c; --panel:#2b2730; --paper:#f1f2f6; --card:#ffffff; --line:#d9dbe3;
-  --muted:#5c5966; --soft:#c9c6d0; --accent:#3446c9; --accent-on-dark:#b8c4dc;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  /* palette taken from the Anomaly Design brand guideline */
+  --ink:#1e1c22; --plum:#2a2730; --slate:#46434f; --mist:#d1d2d4; --signal:#ec1d59; --signal-text:#ff6b93;
+  --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Crimson Text",Georgia,"Times New Roman",serif;
+  --wrap:72rem; --pad:clamp(1.25rem,5vw,3rem);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:1rem}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.layout{display:grid;grid-template-columns:minmax(300px,380px) 1fr;min-height:100vh}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--ink);color:var(--mist);font-family:var(--serif);font-size:1.2rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--signal-text);text-underline-offset:.2em}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--signal-text);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:0;background:var(--mist);color:var(--ink);padding:.6rem 1rem;font-family:var(--sans);font-size:.9rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
 
-/* sidebar */
-.side{background:var(--panel);color:#fff;padding:2.5rem 2rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow:auto}
-.poly{width:100%;max-width:230px;height:auto;display:block;margin-bottom:1.5rem}
-.poly *{stroke:var(--accent-on-dark);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
-h1{font-family:var(--serif);font-size:clamp(2.6rem,5vw,3.6rem);line-height:1;margin:0 0 1rem;font-weight:700;letter-spacing:-.01em}
-.role{color:var(--accent-on-dark);margin:0 0 1.5rem;font-size:1.02rem}
-.nav{display:flex;flex-direction:column;gap:.35rem;margin:0 0 1.5rem;padding:0;list-style:none}
-.nav a{color:#fff;text-decoration:none;padding:.25rem 0;border-bottom:1px solid transparent;width:max-content}
-.nav a:hover{border-bottom-color:var(--accent-on-dark)}
-.contact{font-size:.95rem;color:var(--soft)}
-.contact a{color:#fff}
-.contact p{margin:.2rem 0}
+h1,h2,h3{font-family:var(--sans);font-weight:300;color:#fff;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;letter-spacing:.02em;padding-top:1.6rem;position:relative;margin-bottom:1.4rem}
+h2::before{content:"";position:absolute;top:0;left:0;width:4.5rem;border-top:1px solid var(--mist)}
+h3{font-size:1.25rem;line-height:1.3;letter-spacing:.02em}
+p{margin:0 0 1rem;max-width:40rem}
 
-/* content */
-main{padding:3rem clamp(1.25rem,5vw,4.5rem) 4rem;max-width:62rem}
-section{padding:0 0 3.25rem}
-h2{font-family:var(--serif);font-size:2rem;margin:0 0 1.1rem;line-height:1.15}
-h3{font-family:var(--serif);font-size:1.25rem;margin:0 0 .35rem;line-height:1.25}
-.lead{font-family:var(--serif);font-size:1.4rem;line-height:1.5;max-width:40rem;margin:0 0 1rem}
-p{max-width:42rem;margin:0 0 1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.25rem 1.3rem}
-.card p{margin:0 0 .7rem;font-size:.97rem}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
-.tags li{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;color:var(--muted);background:var(--paper)}
-.status{font-size:.88rem;color:var(--muted);margin:0 0 .5rem}
-.job{border-top:1px solid var(--line);padding:1.1rem 0}
-.job:first-of-type{border-top:0;padding-top:0}
-.job .when{color:var(--muted);font-size:.92rem;margin:0 0 .4rem}
-.job ul{margin:.3rem 0 0;padding-left:1.15rem;max-width:42rem}
-.skills dt{font-weight:700;margin-top:.9rem}
-.skills dd{margin:.15rem 0 0;max-width:42rem}
-.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:.7rem 1.3rem;border-radius:4px;font-weight:600}
-.cta:hover{background:var(--accent)}
-footer{color:var(--muted);font-size:.88rem;margin-top:2rem}
+/* header */
+.top{padding:1.6rem 0}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.8rem 2rem}
+.brand{font-family:var(--sans);font-weight:300;font-size:1.1rem;letter-spacing:.06em;color:#fff;text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:0;padding:0;list-style:none;font-family:var(--sans);font-size:.88rem;letter-spacing:.03em}
+.nav a{color:var(--mist);text-decoration:none;padding:.2rem 0;border-bottom:1px solid transparent}
+.nav a:hover{color:#fff;border-bottom-color:var(--signal)}
+
+/* hero */
+.hero{padding:clamp(2rem,6vw,5rem) 0 clamp(3rem,7vw,6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
+h1{font-weight:200;font-size:clamp(2rem,4.3vw,3.5rem);line-height:1.1;letter-spacing:.01em;margin-bottom:1.6rem}
+.hero p{font-size:1.3rem}
+.hero img{width:100%;max-width:32rem;margin-left:auto}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
+.btn{display:inline-block;font-family:var(--sans);font-size:.92rem;letter-spacing:.03em;text-decoration:none;padding:.8rem 1.5rem;border:1px solid var(--mist);border-radius:2px}
+.btn.primary{background:var(--mist);color:var(--ink)}
+.btn.primary:hover{background:var(--signal-text);border-color:var(--signal-text);color:var(--ink)}
+.btn.ghost{color:var(--mist)}
+.btn.ghost:hover{border-color:var(--signal-text);color:#fff}
+
+section{padding:clamp(2.5rem,6vw,5rem) 0}
+.hero{padding-top:clamp(2rem,6vw,5rem)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:2rem}
+.services > div{padding:0 clamp(1rem,2.4vw,2rem);border-left:1px solid var(--slate)}
+.services > div:first-child{padding-left:0;border-left:0}
+.services h3{margin-bottom:.7rem}
+.services p{font-size:1.15rem}
+.together{font-size:1.35rem;max-width:44rem;color:#fff}
+
+/* work */
+.work{background:var(--plum)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.6rem;margin:0 0 2rem;font-size:1.1rem;max-width:40rem}
+.facts dt{font-family:var(--sans);font-size:.85rem;font-weight:400;letter-spacing:.03em;color:var(--signal-text);padding-top:.25rem}
+.facts dd{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.8rem);margin:0;padding:0;list-style:none}
+.gallery li{margin:0}
+.gallery li:first-child{grid-column:1 / -1}
+.gallery figure{margin:0}
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--slate)}
+.shot:hover,.shot:focus-visible{box-shadow:0 0 0 2px var(--signal)}
+.shot img{width:100%}
+.cap{font-family:var(--sans);font-size:.85rem;letter-spacing:.03em;margin:.6rem 0 0;color:var(--mist);max-width:none}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;color:var(--mist);max-width:min(94vw,1200px);width:100%;overflow:visible}
+dialog::backdrop{background:rgba(14,12,17,.92)}
+.viewer img{margin:0 auto;max-height:78vh;width:auto;max-width:100%;border-radius:2px}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.9rem;font-family:var(--sans);font-size:.88rem}
+.viewer-bar button{font:inherit;color:var(--mist);background:none;border:1px solid var(--slate);padding:.5rem 1rem;border-radius:2px;cursor:pointer}
+.viewer-bar button:hover{border-color:var(--signal-text);color:#fff}
+.viewer-title{flex:1;text-align:center;margin:0;max-width:none}
+
+/* development, about */
+.rows{margin:0;padding:0;list-style:none;max-width:48rem}
+.rows li{display:grid;grid-template-columns:minmax(0,14rem) 1fr;gap:.3rem 2rem;padding:1.2rem 0;border-top:1px solid var(--slate)}
+.rows li:last-child{border-bottom:1px solid var(--slate)}
+.rows h3{font-size:1.1rem}
+.rows .state{display:block;font-family:var(--sans);font-size:.8rem;letter-spacing:.03em;color:var(--signal-text);margin-top:.2rem}
+.rows p{margin:0;font-size:1.15rem}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,5vw,4rem)}
+.skills{margin:0;font-size:1.1rem}
+.skills dt{font-family:var(--sans);font-size:.85rem;letter-spacing:.03em;color:var(--signal-text);margin-top:1rem}
+.skills dt:first-child{margin-top:0}
+.skills dd{margin:.15rem 0 0}
+.xp{margin:1.6rem 0 0;padding:0;list-style:none;font-size:1.1rem}
+.xp li{padding:.7rem 0;border-top:1px solid var(--slate)}
+.xp span{display:block;font-family:var(--sans);font-size:.82rem;letter-spacing:.03em;color:var(--mist)}
+.xp strong{font-weight:600;color:#fff}
+
+footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spacing:.03em;color:var(--mist);border-top:1px solid var(--slate)}
 
 @media (max-width:860px){
-  .layout{grid-template-columns:1fr}
-  .side{position:static;height:auto;padding:2rem 1.5rem}
-  .poly{max-width:150px}
+  .hero .wrap,.two{grid-template-columns:1fr}
+  .hero img{max-width:20rem;margin:0}
+  .services{grid-template-columns:1fr}
+  .services > div{padding:1.2rem 0;border-left:0;border-top:1px solid var(--slate)}
+  .services > div:first-child{border-top:0;padding-top:0}
+  .rows li{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:1.1rem}
+  .gallery{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .facts dt{padding-top:.6rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="layout">
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="side">
-  <div>
-    <svg class="poly" viewBox="0 0 200 200" role="img" aria-label="Geometric polyhedron line drawing">
-      <g>
-        <path d="M100 8 L168 40 L192 108 L158 170 L90 192 L28 160 L8 92 L40 32 Z"/>
-        <path d="M100 8 L90 192 M40 32 L192 108 M168 40 L28 160 M8 92 L158 170"/>
-        <path d="M100 8 L28 160 M100 8 L158 170 M40 32 L90 192 M168 40 L90 192 M8 92 L192 108"/>
-      </g>
-    </svg>
-    <h1>Cristian Macuada</h1>
-    <p class="role">Configuration Specialist and web developer, with a branding and design background.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Cristian Macuada</a>
     <nav aria-label="Sections">
       <ul class="nav">
-        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#development">Development</a></li>
-        <li><a href="#design">Design</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
-  <div class="contact">
-    <p><a href="mailto:anomalydesign90@gmail.com">anomalydesign90@gmail.com</a></p>
-    <!-- Add your links here, for example:
-    <p><a href="https://github.com/YOUR-USERNAME">GitHub</a></p>
-    <p><a href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a></p> -->
-  </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-<section id="about">
-  <h2>About</h2>
-  <p class="lead">I turn complex technical specifications into working systems, and I design the brands they serve.</p>
-  <p>I'm a bilingual (English and Spanish) Configuration Specialist, originally from Chile. At GL Solutions I've completed more than 400 software configurations and integrations, mapping data between databases and setting up APIs.</p>
-  <p>Before that I ran my own design studio and launched a Chilean brand. Now I'm building on that mix of design and systems work with front-end and back-end development, and I'm learning React and Node.js.</p>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Web development, branding and illustration, designed and built by one person.</h1>
+      <p>I'm Cristian Macuada. I build websites, create brand identities and illustrate. By day I configure enterprise software and integrations, so I'm comfortable with databases, data and APIs as well as design.</p>
+      <div class="actions">
+        <a class="btn primary" href="#work">See the brand work</a>
+        <a class="btn ghost" href="mailto:anomalydesign90@gmail.com">Email me</a>
+      </div>
+    </div>
+    <img src="images/anomaly-symbol.webp" width="530" height="485" alt="The Anomaly Design symbol: a circle filled with scattered orbs, with a crescent breaking out of its upper right edge.">
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <div class="services">
+      <div>
+        <h3>Web development</h3>
+        <p>Responsive sites in HTML, CSS and JavaScript, connected to data and APIs. I'm adding React and Node.js.</p>
+      </div>
+      <div>
+        <h3>Branding</h3>
+        <p>Logo, color, typography and a guideline that shows how to use them. The identity below follows the whole process, from sketch to mockups.</p>
+      </div>
+      <div>
+        <h3>Illustration</h3>
+        <p>Original illustration that gives a brand or a page a look of its own.</p>
+      </div>
+    </div>
+    <p class="together">Together, that is one person from the first sketch to a live site, with one consistent look all the way through.</p>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <h2>Anomaly Design brand identity</h2>
+    <p>The identity for my own design studio, built as a complete brand guideline. The circle stands for unity, the orbs inside it for ideas taking shape, and the crescent breaking out of it for the anomaly: the moment of divergence from the expected.</p>
+    <dl class="facts">
+      <dt>What I made</dt><dd>Logo and variations, color palette, typography, imagery, brand applications and mockups</dd>
+      <dt>Tools</dt><dd>Adobe Creative Suite</dd>
+    </dl>
+    <ul class="gallery" id="gallery">
+      <li><figure><button class="shot" type="button" data-title="Brand guideline cover"><img src="images/anomaly-brand-guideline-cover.webp" width="1390" height="906" loading="lazy" alt="Brand Guideline cover slide with the large Anomaly Design symbol on a dark background."></button><figcaption class="cap">Brand guideline cover</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Company overview"><img src="images/anomaly-company-overview.webp" width="1390" height="906" loading="lazy" alt="Company overview slide describing Anomaly Design, with the full-color logo."></button><figcaption class="cap">Company overview</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Logo sketch"><img src="images/anomaly-logo-sketch.webp" width="1390" height="906" loading="lazy" alt="Logo sketch slide showing the symbol and wordmark on construction grids, with an explanation of the shapes."></button><figcaption class="cap">Logo sketch</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Logo variations"><img src="images/anomaly-logo-variations.webp" width="1390" height="906" loading="lazy" alt="Logo variations slide with stacked, horizontal and wordmark versions on light and dark backgrounds."></button><figcaption class="cap">Logo variations</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Color palette"><img src="images/anomaly-color-palette.webp" width="1390" height="906" loading="lazy" alt="Color palette slide with five tones from light gray to deep black plus a magenta-pink accent."></button><figcaption class="cap">Color palette</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Typography"><img src="images/anomaly-typography.webp" width="1390" height="906" loading="lazy" alt="Typography slide pairing the geometric Cambai Minimalist with the serif Minion Variable Concept."></button><figcaption class="cap">Typography</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Imagery"><img src="images/anomaly-imagery.webp" width="1390" height="906" loading="lazy" alt="Imagery slide with three circular images of planets and moons on a slate background."></button><figcaption class="cap">Imagery</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Brand applications"><img src="images/anomaly-brand-applications.webp" width="1390" height="906" loading="lazy" alt="Brand applications slide with a mobile landing page mockup and a business card held in a hand."></button><figcaption class="cap">Brand applications</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Brand mockups"><img src="images/anomaly-brand-mockup.webp" width="1390" height="906" loading="lazy" alt="Brand mockup slide with the logo on a black cap and a black long-sleeve shirt."></button><figcaption class="cap">Brand mockups</figcaption></figure></li>
+    </ul>
+    <!-- To add another project, copy the whole <section class="work"> block, give it a new heading and new images. -->
+  </div>
 </section>
 
 <section id="development">
-  <h2>Development</h2>
-  <div class="grid">
-    <!-- To add a project, copy one <article class="card"> block and edit it. -->
-    <article class="card">
-      <h3>This portfolio</h3>
-      <p class="status">Live</p>
-      <p>Rebuilt from scratch in plain HTML and CSS after my previous portfolio host went offline. Responsive, keyboard accessible, and hosted free on GitHub Pages.</p>
-      <ul class="tags"><li>HTML5</li><li>CSS3</li><li>GitHub Pages</li></ul>
-    </article>
-    <article class="card">
-      <h3>Next: React project</h3>
-      <p class="status">In progress</p>
-      <p>A small app that reads data from a public API, built while I learn React. Code and live link will be added here when it's ready.</p>
-      <ul class="tags"><li>React</li><li>JavaScript</li><li>REST API</li></ul>
-    </article>
-  </div>
-</section>
-
-<section id="design">
-  <h2>Design</h2>
-  <div class="grid">
-    <article class="card">
-      <h3>Anomaly Design</h3>
-      <p class="status">Founder, 2022 to 2025</p>
-      <p>A creative studio I founded and ran, delivering branding and web projects for clients from first concept to final delivery.</p>
-      <ul class="tags"><li>Branding</li><li>Illustration</li><li>Web design</li></ul>
-    </article>
-    <article class="card">
-      <h3>Antukuyen</h3>
-      <p class="status">Founder, 2025</p>
-      <p>A premium brand featuring products from Chile. I directed every visual and brand decision and planned and produced the brand assets.</p>
-      <ul class="tags"><li>Brand identity</li><li>Art direction</li></ul>
-    </article>
-  </div>
-  <!-- Add images of your best design work here, for example:
-  <img src="images/your-image.jpg" alt="Describe the image" style="max-width:100%"> -->
-</section>
-
-<section id="experience">
-  <h2>Experience</h2>
-  <article class="job">
-    <h3>Configuration Specialist, GL Solutions</h3>
-    <p class="when">January 2026 to present</p>
-    <ul>
-      <li>Completed 400+ configurations and integrations of GL Suite software to meet client requirements.</li>
-      <li>Configure databases and map data between systems using SQL, XML, and XPath.</li>
-      <li>Set up and test integrations and API configurations, and resolve issues through root cause analysis.</li>
+  <div class="wrap">
+    <h2>Development</h2>
+    <ul class="rows">
+      <li>
+        <h3>This portfolio<span class="state">Live</span></h3>
+        <p>Built by hand in HTML, CSS and a little JavaScript, with no framework and self-hosted fonts. It runs free on GitHub Pages, and <a href="https://github.com/CristianMacuada/CristianMacuada.github.io">the code is public</a>.</p>
+      </li>
+      <li>
+        <h3>Software configuration and integrations<span class="state">Day job</span></h3>
+        <p>More than 400 configurations and integrations at GL Solutions since January 2026: configuring databases, mapping data with SQL, XML and XPath, and setting up and testing API connections.</p>
+      </li>
+      <li>
+        <h3>React project<span class="state">In progress</span></h3>
+        <p>A small app that reads data from a public API, built while I learn React and Node.js. The code and a live link will go here when it's finished.</p>
+      </li>
     </ul>
-  </article>
-  <article class="job">
-    <h3>Quality Assurance Specialist, GL Solutions</h3>
-    <p class="when">2026</p>
-    <ul><li>Tested software against specifications across the development lifecycle to find and document defects.</li></ul>
-  </article>
-  <article class="job">
-    <h3>Founder and Designer / Web Developer, Anomaly Design</h3>
-    <p class="when">2022 to 2025</p>
-    <ul><li>Led client projects from concept to completion, managing timelines, scope, and expectations.</li></ul>
-  </article>
+  </div>
 </section>
 
-<section id="skills">
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>Front-end</dt><dd>HTML5, CSS3, JavaScript, responsive design, UI/UX</dd>
-    <dt>Back-end and data</dt><dd>SQL, database configuration, data mapping, XML, XPath, API integration, scripting</dd>
-    <dt>Systems and process</dt><dd>Software configuration, troubleshooting, root cause analysis, QA testing, SDLC</dd>
-    <dt>Design</dt><dd>Adobe Creative Suite, branding, illustration</dd>
-    <dt>Learning now</dt><dd>React, Node.js</dd>
-    <dt>Languages</dt><dd>English and Spanish, both native</dd>
-  </dl>
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="two">
+      <div>
+        <p>I'm a bilingual (English and Spanish) designer and developer from Chile. I started in visual design, founded Anomaly Design in 2022, and moved step by step into the technical side: first websites, now configuring enterprise software and integrations.</p>
+        <p>I also launched Antukuyen, a premium brand featuring products from Chile, and spent about five years in customer-facing work at the Apple Store in Chile. I studied graphic design at Flathead Valley Community College and hold a bachelor of science from Universidad Andrés Bello.</p>
+        <ul class="xp">
+          <li><strong>Configuration Specialist</strong>, GL Solutions<span>January 2026 to present</span></li>
+          <li><strong>Founder and designer</strong>, Anomaly Design<span>2022 to 2025</span></li>
+          <li><strong>Founder</strong>, Antukuyen<span>2025</span></li>
+        </ul>
+      </div>
+      <dl class="skills">
+        <dt>Front-end</dt><dd>HTML5, CSS3, JavaScript, responsive design, UI/UX</dd>
+        <dt>Back-end and data</dt><dd>SQL, database configuration, data mapping, XML, XPath, API integration</dd>
+        <dt>Design</dt><dd>Adobe Creative Suite, branding, illustration</dd>
+        <dt>Learning now</dt><dd>React, Node.js</dd>
+        <dt>Languages</dt><dd>English and Spanish, both native</dd>
+      </dl>
+    </div>
+  </div>
 </section>
 
 <section id="contact">
-  <h2>Contact</h2>
-  <p>I'm looking for configuration, implementation, and web development roles. The quickest way to reach me is email.</p>
-  <a class="cta" href="mailto:anomalydesign90@gmail.com">Email Cristian</a>
-  <footer>&copy; 2026 Cristian Macuada</footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I'm open to configuration, implementation and web development roles, and to web and brand projects. Email is the quickest way to reach me.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:anomalydesign90@gmail.com">anomalydesign90@gmail.com</a>
+      <a class="btn ghost" href="https://github.com/CristianMacuada">GitHub</a>
+      <!-- LinkedIn: add <a class="btn ghost" href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a> -->
+    </div>
+  </div>
 </section>
 
 </main>
-</div>
+
+<footer>
+  <div class="wrap">&copy; 2026 Cristian Macuada</div>
+</footer>
+
+<dialog id="viewer" class="viewer" aria-label="Image viewer">
+  <img id="viewer-img" src="" alt="">
+  <div class="viewer-bar">
+    <button type="button" id="prev">Previous</button>
+    <p class="viewer-title" id="viewer-title" aria-live="polite"></p>
+    <button type="button" id="next">Next</button>
+    <button type="button" id="close">Close</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var shots=[].slice.call(document.querySelectorAll('.shot'));
+  var dlg=document.getElementById('viewer');
+  if(!shots.length||!dlg||typeof dlg.showModal!=='function')return;
+  var img=document.getElementById('viewer-img'),title=document.getElementById('viewer-title'),cur=0;
+  function show(i){
+    cur=(i+shots.length)%shots.length;
+    var s=shots[cur].querySelector('img');
+    img.src=s.currentSrc||s.src; img.alt=s.alt;
+    title.textContent=shots[cur].getAttribute('data-title')+' ('+(cur+1)+' of '+shots.length+')';
+  }
+  shots.forEach(function(b,i){b.addEventListener('click',function(){show(i);dlg.showModal();});});
+  document.getElementById('prev').addEventListener('click',function(){show(cur-1);});
+  document.getElementById('next').addEventListener('click',function(){show(cur+1);});
+  document.getElementById('close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  dlg.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){show(cur-1);}
+    if(e.key==='ArrowRight'){show(cur+1);}
+  });
+})();
+</script>
 </body>
 </html>
