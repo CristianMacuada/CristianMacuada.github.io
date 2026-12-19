@@ -6,7 +6,7 @@
 <title>Cristian Macuada | Web development, branding and illustration</title>
 <meta name="description" content="Cristian Macuada builds websites, brand identities and illustration, and configures enterprise software and integrations. Bilingual English and Spanish.">
 <meta property="og:title" content="Cristian Macuada | Web development, branding and illustration">
-<meta property="og:description" content="Websites, brand identities and illustration from one person. See the full Anomaly Design brand identity.">
+<meta property="og:description" content="Websites, brand identities and illustration from one person. See the Antükuyen, Anomaly Design and Home Mosaic brand guidelines.">
 <meta property="og:image" content="images/anomaly-brand-guideline-cover.webp">
 <meta name="theme-color" content="#1e1c22">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231e1c22'/%3E%3Ccircle cx='30' cy='36' r='19' fill='none' stroke='%23d1d2d4' stroke-width='4'/%3E%3Cpath d='M42 8a12 12 0 1 0 14 16' fill='none' stroke='%23ec1d59' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -86,6 +86,22 @@ section{padding:clamp(2.5rem,6vw,5rem) 0}
 .shot img{width:100%}
 .cap{font-family:var(--sans);font-size:.85rem;letter-spacing:.03em;margin:.6rem 0 0;color:var(--mist);max-width:none}
 
+
+/* work categories */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.8rem);margin:0;padding:0;list-style:none}
+.cats li{border:1px solid var(--slate);border-radius:2px;background:var(--plum)}
+.cats a,.cats li.soon{display:block;height:100%;padding:1.4rem 1.4rem 1.2rem;color:var(--mist);text-decoration:none}
+.cats a:hover{color:var(--mist)}
+.cats li:has(a):hover{border-color:var(--signal)}
+.cats p{font-size:1.1rem;margin:.5rem 0 1rem}
+.cats span{font-family:var(--sans);font-size:.82rem;letter-spacing:.03em;color:var(--signal-text)}
+.cats .soon{opacity:.7}
+.cats .soon span{color:var(--mist)}
+.project{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--slate)}
+.project:first-of-type{margin-top:2rem}
+.ph{font-size:1.7rem;font-weight:300;margin-bottom:.9rem}
+.gallery.even li:first-child{grid-column:auto}
+
 /* lightbox */
 dialog{border:0;padding:0;background:transparent;color:var(--mist);max-width:min(94vw,1200px);width:100%;overflow:visible}
 dialog::backdrop{background:rgba(14,12,17,.92)}
@@ -115,6 +131,7 @@ dialog::backdrop{background:rgba(14,12,17,.92)}
 footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spacing:.03em;color:var(--mist);border-top:1px solid var(--slate)}
 
 @media (max-width:860px){
+  .cats{grid-template-columns:1fr}
   .hero .wrap,.two{grid-template-columns:1fr}
   .hero img{max-width:20rem;margin:0}
   .services{grid-template-columns:1fr}
@@ -140,8 +157,8 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spaci
     <nav aria-label="Sections">
       <ul class="nav">
         <li><a href="#services">Services</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#development">Development</a></li>
+        <li><a href="#branding">Branding</a></li>
+        <li><a href="#web">Web Design / Developer</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -157,7 +174,7 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spaci
       <h1>Web development, branding and illustration, designed and built by one person.</h1>
       <p>I'm Cristian Macuada. I build websites, create brand identities and illustrate. By day I configure enterprise software and integrations, so I'm comfortable with databases, data and APIs as well as design.</p>
       <div class="actions">
-        <a class="btn primary" href="#work">See the brand work</a>
+        <a class="btn primary" href="#branding">See the brand work</a>
         <a class="btn ghost" href="mailto:anomalydesign90@gmail.com">Email me</a>
       </div>
     </div>
@@ -170,7 +187,7 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spaci
     <h2>Services</h2>
     <div class="services">
       <div>
-        <h3>Web development</h3>
+        <h3>Web design and development</h3>
         <p>Responsive sites in HTML, CSS and JavaScript, connected to data and APIs. I'm adding React and Node.js.</p>
       </div>
       <div>
@@ -186,15 +203,52 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spaci
   </div>
 </section>
 
-<section class="work" id="work">
+<section id="work">
   <div class="wrap">
-    <h2>Anomaly Design brand identity</h2>
+    <h2>Work</h2>
+    <ul class="cats">
+      <li><a href="#branding"><h3>Branding</h3><p>Antükuyen, Anomaly Design and Home Mosaic, each with a full brand guideline.</p><span>3 projects</span></a></li>
+      <li><a href="#web"><h3>Web Design / Developer</h3><p>Sites I build by hand, and the software configuration work I do every day.</p><span>2 live, 1 in progress</span></a></li>
+      <li class="soon"><h3>Illustration</h3><p>Original pieces are being added.</p><span>Coming soon</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="work" id="branding">
+  <div class="wrap">
+    <h2>Branding</h2>
+
+    <article class="project" id="antukuyen">
+    <h3 class="ph">Antükuyen</h3>
+    <p>A premium brand for Chilean products, rooted in Mapuche culture. The name joins Antü, the sun, and Kuyen, the moon, and the logo does the same: a sun and a crescent moon locked into one mark, with a hand-drawn wordmark split into two colors.</p>
+    <dl class="facts">
+      <dt>What I made</dt><dd>Logo and variations, color palette, typography, packaging and print assets, in a complete brand guideline</dd>
+    </dl>
+    <ul class="gallery">
+      <li><figure><button class="shot" type="button" data-title="Brand guideline cover"><img src="images/antukuyen-cover.webp" width="1390" height="906" loading="lazy" alt="Antükuyen brand guideline cover with the sun and moon logo and wordmark on a dark background."></button><figcaption class="cap">Brand guideline cover</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Brand story"><img src="images/antukuyen-brand-story.webp" width="1390" height="906" loading="lazy" alt="Brand story slide describing Antükuyen as a bridge between ancestral Chilean flavors and modern tastes."></button><figcaption class="cap">Brand story</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Cultural and geographic context"><img src="images/antukuyen-cultural-context.webp" width="1390" height="906" loading="lazy" alt="Slide on Chilean and Mapuche context, with a stylized portrait illustration in orange, teal and gray."></button><figcaption class="cap">Cultural and geographic context</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Name origins and symbolism"><img src="images/antukuyen-name-origins.webp" width="1390" height="906" loading="lazy" alt="Slide explaining the name: Antü, the sun, and Kuyen, the moon, with the two symbols drawn below."></button><figcaption class="cap">Name origins and symbolism</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Logo concept and creation"><img src="images/antukuyen-logo-concept.webp" width="1390" height="906" loading="lazy" alt="Logo concept slide with the white mark and construction grids for the sun and the crescent moon."></button><figcaption class="cap">Logo concept and creation</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Primary logo"><img src="images/antukuyen-primary-logo.webp" width="1390" height="906" loading="lazy" alt="Primary logo slide showing the orange sun and blue-gray moon with the hand-drawn wordmark."></button><figcaption class="cap">Primary logo</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Logo variations"><img src="images/antukuyen-logo-variations.webp" width="1390" height="906" loading="lazy" alt="Logo variations slide with the wordmark, a white symbol and the full-color symbol on dark."></button><figcaption class="cap">Logo variations</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Color palette"><img src="images/antukuyen-color-palette.webp" width="1390" height="906" loading="lazy" alt="Color palette slide with orange, charcoal, blue-gray and light gray swatches and their CMYK values."></button><figcaption class="cap">Color palette</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Typography"><img src="images/antukuyen-typography.webp" width="1390" height="906" loading="lazy" alt="Typography slide pairing DK Lemon Yellow Sun with Consolas on a split orange and blue-gray circle."></button><figcaption class="cap">Typography</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Product packaging"><img src="images/antukuyen-packaging.webp" width="1390" height="906" loading="lazy" alt="Packaging slide with a glass jar and a kraft pouch of Merkén spice carrying the Antükuyen label."></button><figcaption class="cap">Product packaging</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Packaging mockups"><img src="images/antukuyen-packaging-jars.webp" width="1390" height="906" loading="lazy" alt="Mockups of several spice jars with Antükuyen and Merkén labels on a kitchen shelf."></button><figcaption class="cap">Packaging mockups</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Print assets"><img src="images/antukuyen-print-assets.webp" width="1390" height="906" loading="lazy" alt="Print assets slide with round stickers and two dark business cards."></button><figcaption class="cap">Print assets</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Summary"><img src="images/antukuyen-summary.webp" width="1390" height="906" loading="lazy" alt="Summary slide with a closing statement about the brand over a large faded logo."></button><figcaption class="cap">Summary</figcaption></figure></li>
+    </ul>
+    </article>
+
+    <article class="project" id="anomaly">
+    <h3 class="ph">Anomaly Design</h3>
     <p>The identity for my own design studio, built as a complete brand guideline. The circle stands for unity, the orbs inside it for ideas taking shape, and the crescent breaking out of it for the anomaly: the moment of divergence from the expected.</p>
     <dl class="facts">
       <dt>What I made</dt><dd>Logo and variations, color palette, typography, imagery, brand applications and mockups</dd>
       <dt>Tools</dt><dd>Adobe Creative Suite</dd>
     </dl>
-    <ul class="gallery" id="gallery">
+    <ul class="gallery">
       <li><figure><button class="shot" type="button" data-title="Brand guideline cover"><img src="images/anomaly-brand-guideline-cover.webp" width="1390" height="906" loading="lazy" alt="Brand Guideline cover slide with the large Anomaly Design symbol on a dark background."></button><figcaption class="cap">Brand guideline cover</figcaption></figure></li>
       <li><figure><button class="shot" type="button" data-title="Company overview"><img src="images/anomaly-company-overview.webp" width="1390" height="906" loading="lazy" alt="Company overview slide describing Anomaly Design, with the full-color logo."></button><figcaption class="cap">Company overview</figcaption></figure></li>
       <li><figure><button class="shot" type="button" data-title="Logo sketch"><img src="images/anomaly-logo-sketch.webp" width="1390" height="906" loading="lazy" alt="Logo sketch slide showing the symbol and wordmark on construction grids, with an explanation of the shapes."></button><figcaption class="cap">Logo sketch</figcaption></figure></li>
@@ -205,13 +259,29 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spaci
       <li><figure><button class="shot" type="button" data-title="Brand applications"><img src="images/anomaly-brand-applications.webp" width="1390" height="906" loading="lazy" alt="Brand applications slide with a mobile landing page mockup and a business card held in a hand."></button><figcaption class="cap">Brand applications</figcaption></figure></li>
       <li><figure><button class="shot" type="button" data-title="Brand mockups"><img src="images/anomaly-brand-mockup.webp" width="1390" height="906" loading="lazy" alt="Brand mockup slide with the logo on a black cap and a black long-sleeve shirt."></button><figcaption class="cap">Brand mockups</figcaption></figure></li>
     </ul>
-    <!-- To add another project, copy the whole <section class="work"> block, give it a new heading and new images. -->
+    </article>
+
+    <article class="project" id="homemosaic">
+    <h3 class="ph">Home Mosaic</h3>
+    <p>A brand for a decoration and interior design business. Overlapping squares in tones of blue and green build a house, and the same shapes repeat in the patterns, the palettes and the line-art version of the logo.</p>
+    <dl class="facts">
+      <dt>What I made</dt><dd>Logo and variations, two color palettes, patterns, typography, social media icons and mockups</dd>
+    </dl>
+    <ul class="gallery even">
+      <li><figure><button class="shot" type="button" data-title="Primary logo"><img src="images/homemosaic-logo.webp" width="1500" height="980" loading="lazy" alt="Home Mosaic logo: overlapping blue squares forming a house shape, with the wordmark and the tagline Decoration, Design, Interior."></button><figcaption class="cap">Primary logo</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Color palette"><img src="images/homemosaic-colors.webp" width="1500" height="980" loading="lazy" alt="Two palettes of five hexagon swatches, one in blues and one in greens."></button><figcaption class="cap">Color palette</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Logo variations"><img src="images/homemosaic-logo-variations.webp" width="1500" height="980" loading="lazy" alt="Logo variations in green, in a line-art outline version, and as a wordmark only."></button><figcaption class="cap">Logo variations</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Patterns and inspirations"><img src="images/homemosaic-patterns.webp" width="1500" height="980" loading="lazy" alt="Two circular patterns built from overlapping squares, beside three inspiration images: plaster, blue tiles and a wire cube."></button><figcaption class="cap">Patterns and inspirations</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Fonts"><img src="images/homemosaic-fonts.webp" width="1500" height="980" loading="lazy" alt="Font specimens for Adobe Handwriting, Acme Gothic Compressed and Adorns Condensed Sans."></button><figcaption class="cap">Fonts</figcaption></figure></li>
+      <li><figure><button class="shot" type="button" data-title="Applications"><img src="images/homemosaic-applications.webp" width="1500" height="980" loading="lazy" alt="Home Mosaic logo applied to mockups: a sideboard, a framed print, a notebook and a living room."></button><figcaption class="cap">Applications</figcaption></figure></li>
+    </ul>
+    </article>
   </div>
 </section>
 
-<section id="development">
+<section id="web">
   <div class="wrap">
-    <h2>Development</h2>
+    <h2>Web Design / Developer</h2>
     <ul class="rows">
       <li>
         <h3>This portfolio<span class="state">Live</span></h3>
@@ -283,17 +353,19 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spaci
 
 <script>
 (function(){
-  var shots=[].slice.call(document.querySelectorAll('.shot'));
   var dlg=document.getElementById('viewer');
-  if(!shots.length||!dlg||typeof dlg.showModal!=='function')return;
-  var img=document.getElementById('viewer-img'),title=document.getElementById('viewer-title'),cur=0;
+  if(!dlg||typeof dlg.showModal!=='function')return;
+  var img=document.getElementById('viewer-img'),title=document.getElementById('viewer-title'),cur=0,shots=[];
   function show(i){
     cur=(i+shots.length)%shots.length;
     var s=shots[cur].querySelector('img');
     img.src=s.currentSrc||s.src; img.alt=s.alt;
     title.textContent=shots[cur].getAttribute('data-title')+' ('+(cur+1)+' of '+shots.length+')';
   }
-  shots.forEach(function(b,i){b.addEventListener('click',function(){show(i);dlg.showModal();});});
+  [].forEach.call(document.querySelectorAll('.gallery'),function(g){
+    var group=[].slice.call(g.querySelectorAll('.shot'));
+    group.forEach(function(b,i){b.addEventListener('click',function(){shots=group;show(i);dlg.showModal();});});
+  });
   document.getElementById('prev').addEventListener('click',function(){show(cur-1);});
   document.getElementById('next').addEventListener('click',function(){show(cur+1);});
   document.getElementById('close').addEventListener('click',function(){dlg.close();});
