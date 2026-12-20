@@ -42,8 +42,10 @@ p{margin:0 0 1rem;max-width:40rem}
 
 /* header */
 .top{padding:1.6rem 0}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.8rem 2rem}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 2rem}
 .brand{font-family:var(--sans);font-weight:300;font-size:1.1rem;letter-spacing:.06em;color:#fff;text-decoration:none}
+.brand{display:inline-block;line-height:0}
+.brand img{height:52px;width:auto}
 .nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:0;padding:0;list-style:none;font-family:var(--sans);font-size:.88rem;letter-spacing:.03em}
 .nav a{color:var(--mist);text-decoration:none;padding:.2rem 0;border-bottom:1px solid transparent}
 .nav a:hover{color:#fff;border-bottom-color:var(--signal)}
@@ -153,7 +155,7 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.82rem;letter-spaci
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Cristian Macuada</a>
+    <a class="brand" href="#top" aria-label="Cristian Macuada, Anomaly Design: back to top"><img src="images/anomaly-logo.png" width="594" height="130" alt="Anomaly Design"></a>
     <nav aria-label="Sections">
       <ul class="nav">
         <li><a href="#services">Services</a></li>
